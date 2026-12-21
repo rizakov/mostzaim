@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MostZaim — Информационный каталог онлайн-займов</title>
+    <style>
+        :root {
+            --bg-page: #f5f3ff;
+            --bg-surface: #ffffff;
+            --bg-dark: #131126;
+            --bg-dark-card: #1d1a38;
+            --text-main: #18152e;
+            --text-muted: #646082;
+            --primary: #6d28d9;
+            --primary-hover: #5b21b6;
+            --primary-soft: #ede9fe;
+            --accent: #f97316;
+            --accent-hover: #ea580c;
+            --emerald: #10b981;
+            --emerald-soft: #d1fae5;
+            --border: #e4e0f7;
+            --shadow-card: 0 10px 30px rgba(109, 40, 217, 0.07);
+            --shadow-hover: 0 18px 38px rgba(109, 40, 217, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 76px;
+            gap: 16px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 900;
+            font-size: 23px;
+            letter-spacing: -0.6px;
+            background: linear-gradient(135deg, #6d28d9, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-svg {
+            width: 42px;
+            height: 42px;
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .header-contacts {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-pill {
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 9px 15px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .contact-pill:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* Hero Banner */
+        .hero {
+            padding: 36px 0 18px;
+        }
+
+        .hero-box {
+            background: linear-gradient(125deg, #1e1645 0%, #4c1d95 55%, #7c3aed 100%);
+            border-radius: 26px;
+            padding: 40px 44px;
+            color: #fff;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 32px;
+            align-items: center;
+            box-shadow: 0 20px 50px rgba(76, 29, 149, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-box::after {
+            content: '';
+            position: absolute;
+            right: -60px;
+            top: -60px;
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.3) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 14px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .hero-title {
+            font-size: 34px;
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -0.8px;
+            margin-bottom: 14px;
+        }
+
+        .hero-sub {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.88);
+            max-width: 540px;
+            margin-bottom: 24px;
+        }
+
+        .btn-orange {
+            display: inline-block;
+            background: var(--accent);
+            color: #fff;
+            padding: 14px 26px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 14px;
+            transition: 0.2s;
+            box-shadow: 0 8px 20px rgba(249, 115, 22, 0.35);
+        }
+
+        .btn-orange:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .hero-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 18px;
+            padding: 18px;
+        }
+
+        .hero-stat-val {
+            font-size: 22px;
+            font-weight: 900;
+            color: #fbbf24;
+            margin-bottom: 4px;
+        }
+
+        .hero-stat-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.86);
+        }
+
+        /* Legal Disclaimer Bar (18+ / ПСК) */
+        .legal-strip {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 20px;
+            margin-top: 16px;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .legal-strip strong {
+            color: var(--text-main);
+        }
+
+        /* Filter Pills */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 32px 0 24px;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+        }
+
+        .filter-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .f-btn {
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text-muted);
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .f-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .f-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+            box-shadow: 0 6px 16px rgba(109, 40, 217, 0.25);
+        }
+
+        /* Offers Grid */
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 56px;
+        }
+
+        .offer-card {
+            background: var(--bg-surface);
+            border-radius: 22px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-card);
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            transition: all 0.25s ease;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: #c4b5fd;
+        }
+
+        .offer-tag {
+            position: absolute;
+            top: -11px;
+            right: 18px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 99px;
+            letter-spacing: 0.2px;
+        }
+
+        .offer-head {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+            margin-top: 4px;
+        }
+
+        .brand-logo-wrap {
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            padding: 5px;
+        }
+
+        .brand-logo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 10px;
+        }
+
+        .offer-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .offer-sub-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            color: #059669;
+            background: var(--emerald-soft);
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-top: 5px;
+        }
+
+        .offer-specs {
+            background: #faf9ff;
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-bottom: 14px;
+            border: 1px solid #efeafd;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+        }
+
+        .spec-k {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .spec-v {
+            font-weight: 800;
+            color: var(--text-main);
+            text-align: right;
+        }
+
+        .spec-v.accent {
+            color: var(--primary);
+        }
+
+        .offer-legal-entity {
+            font-size: 11px;
+            color: #64748b;
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+
+        .offer-cta {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: linear-gradient(135deg, #6d28d9, #7c3aed);
+            color: #fff;
+            padding: 13px 16px;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .offer-cta:hover {
+            background: linear-gradient(135deg, #5b21b6, #6d28d9);
+            box-shadow: 0 8px 20px rgba(109, 40, 217, 0.28);
+        }
+
+        /* Dark Slate/Indigo Info & Legal Section */
+        .dark-info-zone {
+            background: var(--bg-dark);
+            color: #e2e8f0;
+            padding: 64px 0 48px;
+            border-radius: 36px 36px 0 0;
+        }
+
+        .dark-title {
+            font-size: 28px;
+            font-weight: 900;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 48px;
+        }
+
+        .tip-card {
+            background: var(--bg-dark-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 26px;
+        }
+
+        .tip-card h3 {
+            font-size: 17px;
+            font-weight: 800;
+            color: #fbbf24;
+            margin-bottom: 10px;
+        }
+
+        .tip-card p {
+            font-size: 14px;
+            line-height: 1.65;
+            color: #cbd5e1;
+        }
+
+        .legal-box {
+            background: var(--bg-dark-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 28px 32px;
+            margin-bottom: 44px;
+            font-size: 13px;
+            line-height: 1.7;
+            color: #cbd5e1;
+        }
+
+        .legal-box h3 {
+            color: #fff;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .legal-box p {
+            margin-bottom: 12px;
+        }
+
+        .creditors-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            font-size: 12px;
+            line-height: 1.6;
+            color: #94a3b8;
+            padding-bottom: 36px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 32px;
+        }
+
+        .creditors-grid strong {
+            color: #e2e8f0;
+        }
+
+        .footer-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 18px;
+        }
+
+        .footer-contacts {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+        }
+
+        .footer-contacts a {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .footer-contacts a:hover {
+            background: var(--primary);
+        }
+
+        .footer-note {
+            font-size: 12px;
+            color: #94a3b8;
+            max-width: 960px;
+            line-height: 1.6;
+        }
+
+        /* Scroll To Top Anchor */
+        .scroll-top-btn {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 900;
+            box-shadow: 0 10px 25px rgba(109, 40, 217, 0.4);
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.25s;
+            z-index: 999;
+        }
+
+        .scroll-top-btn.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .scroll-top-btn:hover {
+            background: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        @media (max-width: 1024px) {
+            .offers-grid { grid-template-columns: repeat(3, 1fr); }
+            .hero-box { grid-template-columns: 1fr; }
+            .tips-grid { grid-template-columns: 1fr; }
+            .creditors-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .offers-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-links { display: none; }
+            .hero-title { font-size: 28px; }
+        }
+
+        @media (max-width: 500px) {
+            .offers-grid, .creditors-grid, .hero-stats-grid { grid-template-columns: 1fr; }
+            .header-contacts { flex-direction: column; gap: 4px; }
+            .hero-box { padding: 26px 20px; }
+        }
+    </style>
+</head>
+<body id="top">
+
+<header>
+    <div class="container header-inner">
+        <a href="#top" class="logo">
+            <svg class="logo-svg" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="44" height="44" rx="14" fill="url(#mz_new_grad)"/>
+                <path d="M11 29V15L22 24L33 15V29" stroke="white" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="22" cy="12" r="2.8" fill="#fbbf24"/>
+                <defs>
+                    <linearGradient id="mz_new_grad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                        <stop stop-color="#6d28d9"/>
+                        <stop offset="1" stop-color="#f97316"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span>MostZaim</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#catalog">Каталог МФО (34)</a>
+            <a href="#tips">Памятка заёмщику</a>
+            <a href="#conditions">Условия и ПСК</a>
+            <a href="#creditors">Реквизиты МФО</a>
+        </nav>
+
+        <div class="header-contacts">
+            <a href="https://t.me/uulqiora" target="_blank" rel="noopener noreferrer" class="contact-pill">TG: @uulqiora</a>
+            <a href="mailto:agapovartem568@gmail.com" class="contact-pill">agapovartem568@gmail.com</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="hero container">
+        <div class="hero-box">
+            <div>
+                <span class="hero-badge">Информационный каталог финансовых услуг • 18+</span>
+                <h1 class="hero-title">MostZaim — сравнение условий онлайн-займов</h1>
+                <p class="hero-sub">Ознакомьтесь с актуальными параметрами 34 микрофинансовых организаций, включённых в государственный реестр ЦБ РФ. Сравните суммы, сроки и диапазоны полной стоимости кредита (ПСК) перед переходом на сайт кредитора.</p>
+                <div class="hero-actions">
+                    <a href="#catalog" class="btn-orange">Перейти к каталогу (34 МФО)</a>
+                </div>
+            </div>
+            <div class="hero-stats-grid">
+                <div class="hero-stat-card">
+                    <div class="hero-stat-val">34 МФО</div>
+                    <div class="hero-stat-label">Организации в реестре ЦБ РФ</div>
+                </div>
+                <div class="hero-stat-card">
+                    <div class="hero-stat-val">0%–0,8%</div>
+                    <div class="hero-stat-label">Ставка в день (ПСК 0%–292% годовых)</div>
+                </div>
+                <div class="hero-stat-card">
+                    <div class="hero-stat-val">до 100 000 ₽</div>
+                    <div class="hero-stat-label">Доступный диапазон сумм</div>
+                </div>
+                <div class="hero-stat-card">
+                    <div class="hero-stat-val">24/7</div>
+                    <div class="hero-stat-label">Круглосуточный приём заявок</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="legal-strip">
+            <strong>Оценивайте свои финансовые возможности и риски.</strong> Изучите все условия кредита (займа) на официальном сайте выбранной микрофинансовой организации до подписания договора. Процентная ставка составляет от 0% до 0,8% в день (полная стоимость потребительского займа — от 0% до 292% годовых).
+        </div>
+    </section>
+
+    <section id="catalog" class="container">
+        <div class="filter-bar">
+            <h2 class="section-title">Каталог предложений МФО (34)</h2>
+            <div class="filter-tabs">
+                <button class="f-btn active" onclick="filterList('all', this)">Все предложения (34)</button>
+                <button class="f-btn" onclick="filterList('zero', this)">Акция 0% для новых</button>
+                <button class="f-btn" onclick="filterList('online', this)">Онлайн-оформление</button>
+                <button class="f-btn" onclick="filterList('big', this)">Лимит до 100 000 ₽</button>
+            </div>
+        </div>
+
+        <div id="offers-container" class="offers-grid"></div>
+    </section>
+
+    <section id="tips" class="dark-info-zone">
+        <div class="container">
+            <h2 class="dark-title">Справочная информация для заёмщиков</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h3>На что обратить внимание при подаче заявки</h3>
+                    <p>Перед оформлением договора внимательно ознакомьтесь с индивидуальными условиями потребительского займа, размером полной стоимости кредита (ПСК) и графиком платежей. Запрашивайте сумму, которую сможете вернуть в установленный срок.</p>
+                </div>
+                <div class="tip-card">
+                    <h3>Порядок рассмотрения анкеты</h3>
+                    <p>Решение о предоставлении займа принимается каждой МФО индивидуально на основании внутренней скоринговой оценки. Указание точных паспортных данных без ошибок помогает корректно обработать заявку.</p>
+                </div>
+                <div class="tip-card">
+                    <h3>Влияние на кредитную историю</h3>
+                    <p>Информация о заключённых договорах займа, своевременном погашении или допущенных просрочках передаётся кредитором в бюро кредитных историй (БКИ) в соответствии с Федеральным законом № 218-ФЗ.</p>
+                </div>
+                <div class="tip-card">
+                    <h3>Продление срока и досрочное погашение</h3>
+                    <p>Заёмщик вправе досрочно вернуть сумму займа полностью или частично с уплатой процентов за фактический срок пользования. При необходимости продления срока уточняйте условия реструктуризации или пролонгации в личном кабинете МФО.</p>
+                </div>
+            </div>
+
+            <div id="conditions" class="legal-box">
+                <h3>Требования к заёмщикам и полная стоимость займа (ПСК)</h3>
+                <p><strong>Общие требования к заёмщику:</strong> Гражданство Российской Федерации, возраст от 18 до 75 лет, наличие действующего паспорта гражданина РФ, именной банковской карты российского банка и мобильного телефона.</p>
+                <p><strong>Параметры и полная стоимость займа (ПСК):</strong> Процентная ставка по договорам потребительского микрозайма составляет от 0% до 0,8% в день. Диапазон полной стоимости потребительского кредита (займа) — от 0,000% до 292,000% годовых. Срок предоставления займа — от 5 до 365 дней. Сумма займа — от 1 000 ₽ до 100 000 ₽.</p>
+                <p><strong>Репрезентативный пример расчёта:</strong> При оформлении займа на сумму 10 000 ₽ сроком на 10 дней по акции «0% для новых клиентов» (при условии своевременного погашения и соблюдения правил акции кредитора) сумма к возврату составит 10 000 ₽ (ПСК 0% годовых). При оформлении займа на сумму 10 000 ₽ сроком на 10 дней по ставке 0,8% в день сумма начисленных процентов составит 800 ₽, общая сумма к возврату — 10 800 ₽ (ПСК 292% годовых).</p>
+                <p><strong>Последствия неисполнения обязательств:</strong> В случае нарушения заёмщиком сроков возврата суммы займа и уплаты процентов кредитор вправе начислить неустойку (штраф, пени) в размере, установленном договором в пределах ограничений Федерального закона № 353-ФЗ «О потребительском кредите (займе)», а также передать сведения о задолженности в БКИ.</p>
+            </div>
+
+            <h2 id="creditors" class="dark-title" style="font-size: 22px;">Сведения о микрофинансовых организациях</h2>
+            <div class="creditors-grid">
+                <div><strong>ООО МКК «Русинтерфинанс» (еКапуста)</strong> — ОГРН 1125476023298, ИНН 5408292849, г. Новосибирск, ул. Гнесиных, д. 10/1</div>
+                <div><strong>ПАО МФК «Займер»</strong> — ОГРН 1134205019189, ИНН 4205271785, г. Новосибирск, ул. Октябрьская магистраль, д. 3</div>
+                <div><strong>ООО МФК «Мани Мен» (MoneyMan)</strong> — ОГРН 1117746442670, ИНН 7704784072, г. Москва, ул. Василисы Кожиной, д. 1</div>
+                <div><strong>ООО МФК «ВЭББАНКИР»</strong> — ОГРН 1127746630846, ИНН 7733812126, г. Москва, ул. Соколово-Мещерская, д. 29</div>
+                <div><strong>ООО МКК «КапиталЪ-НТ» (Белка Кредит)</strong> — ОГРН 1156658077867, ИНН 6623112731, Свердловская обл., г. Нижний Тагил</div>
+                <div><strong>ООО МФК «ЭйрЛоанс» (Kviku)</strong> — ОГРН 1137746543296, ИНН 7716748537, г. Москва, Пресненская наб., д. 8, стр. 1</div>
+                <div><strong>ООО МКК «АДЕЛАИДА» (Простой вопрос)</strong> — ОГРН 1237800087040, ИНН 7838115690, г. Санкт-Петербург</div>
+                <div><strong>ООО МФК «МигКредит»</strong> — ОГРН 1107746671207, ИНН 7715825027, г. Москва, ул. Сущевский Вал, д. 5</div>
+                <div><strong>ООО МКК «Кредит Севен» (Credit7)</strong> — ОГРН 1197746120599, ИНН 7743292748, г. Москва, ул. Выборгская, д. 16</div>
+            </div>
+
+            <div class="footer-bottom">
+                <a href="#top" class="logo" style="-webkit-text-fill-color: #fff; color: #fff;">
+                    <svg class="logo-svg" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="44" height="44" rx="14" fill="url(#mz_foot_grad)"/>
+                        <path d="M11 29V15L22 24L33 15V29" stroke="white" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="22" cy="12" r="2.8" fill="#fbbf24"/>
+                        <defs>
+                            <linearGradient id="mz_foot_grad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#6d28d9"/>
+                                <stop offset="1" stop-color="#f97316"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span>MostZaim</span>
+                </a>
+
+                <div class="footer-contacts">
+                    <a href="https://t.me/uulqiora" target="_blank" rel="noopener noreferrer">Telegram: @uulqiora</a>
+                    <a href="mailto:agapovartem568@gmail.com">Почта: agapovartem568@gmail.com</a>
+                </div>
+
+                <p class="footer-note">
+                    Сервис MostZaim не является кредитной или микрофинансовой организацией, не осуществляет выдачу займов, не принимает денежные средства и не заключает договоры от имени кредиторов. Сайт носит исключительно информационно-справочный характер и представляет собой каталог предложений организаций, состоящих в государственном реестре МФО Банка России. Оценивайте свои финансовые возможности и риски. 18+
+                </p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<a href="#top" id="scrollTopBtn" class="scroll-top-btn" title="Наверх">↑</a>
+
+<script>
+    function handleLogoError(img) {
+        const fallbacks = JSON.parse(img.getAttribute('data-fallbacks') || '[]');
+        if (fallbacks.length > 0) {
+            const nextSrc = fallbacks.shift();
+            img.setAttribute('data-fallbacks', JSON.stringify(fallbacks));
+            img.src = nextSrc;
+        } else {
+            img.onerror = null;
+        }
+    }
+
+    function renderBrandLogo(item) {
+        const svgFallback = `data:image/svg+xml;utf8,${encodeURIComponent(
+            `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+                <rect width="64" height="64" rx="16" fill="${item.bg}"/>
+                <circle cx="50" cy="14" r="18" fill="rgba(255,255,255,0.14)"/>
+                <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-weight="800" font-size="${item.code.length > 2 ? '18' : '24'}">${item.code}</text>
+            </svg>`
+        )}`;
+
+        const candidates = [
+            ...(item.logos || []),
+            `https://favicon.yandex.net/favicon/${item.domain}?size=120`,
+            `https://www.google.com/s2/favicons?domain=${item.domain}&sz=128`,
+            svgFallback
+        ];
+
+        const firstSrc = candidates[0];
+        const restSrc = JSON.stringify(candidates.slice(1)).replace(/"/g, '&quot;');
+
+        return `
+            <div class="brand-logo-wrap">
+                <img src="${firstSrc}" data-fallbacks="${restSrc}" alt="${item.name}" loading="lazy" onerror="handleLogoError(this)">
+            </div>
+        `;
+    }
+
+    // 34 активных оффера с обновлёнными оригинальными логотипами (включая Веббанкир, Zaymigo, Мега деньги, Finlove, Финтерра, Pay P.S.)
+    const offers = [
+        { name: 'еКапуста', legal: 'ООО МКК «Русинтерфинанс»', domain: 'ekapusta.com', logos: ['https://ekapusta.com/apple-touch-icon.png', 'https://ekapusta.ru/apple-touch-icon.png', 'https://ekapusta.com/favicon.ico'], bg: '#16a34a', code: 'еК', sum: 'до 30 000 ₽', term: 'до 21 дня', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'Акция 0%', cats: ['zero', 'online'], url: 'https://go.leadgid.ru/1euw' },
+        { name: 'Займер', legal: 'ПАО МФК «Займер»', domain: 'zaymer.ru', logos: ['https://www.zaymer.ru/apple-touch-icon.png', 'https://www.zaymer.ru/favicon.svg', 'https://www.zaymer.ru/favicon.ico'], bg: '#eab308', code: 'ЗМ', sum: 'до 30 000 ₽', term: 'до 30 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'Акция 0%', cats: ['zero', 'online'], url: 'https://go.leadgid.ru/1etj' },
+        { name: 'MoneyMan', legal: 'ООО МФК «Мани Мен»', domain: 'moneyman.ru', logos: ['https://moneyman.ru/apple-touch-icon.png', 'https://moneyman.ru/favicon.ico'], bg: '#22c55e', code: 'MM', sum: 'до 100 000 ₽', term: 'до 126 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'Акция 0%', cats: ['zero', 'online', 'big'], url: 'https://trk.ppdu.ru/click/QX7frZUz?erid=2VtzqxFgkzy' },
+        { name: 'Веббанкир', legal: 'ООО МФК «ВЭББАНКИР»', domain: 'wbbankir.ru', logos: ['https://wbbankir.ru/apple-touch-icon.png', 'https://wbbankir.ru/favicon.svg', 'https://wbbankir.ru/favicon.ico', 'https://webbankir.com/apple-touch-icon.png', 'https://favicon.yandex.net/favicon/wbbankir.ru?size=120'], bg: '#f59e0b', code: 'WB', sum: 'до 30 000 ₽', term: 'до 30 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'Акция 0%', cats: ['zero', 'online'], url: 'https://go.leadgid.ru/1eup' },
+        { name: 'Белка Кредит', legal: 'ООО МКК «КапиталЪ-НТ»', domain: 'belkacredit.ru', logos: ['https://belkacredit.ru/apple-touch-icon.png', 'https://belkacredit.ru/favicon.svg', 'https://belkacredit.ru/favicon.ico'], bg: '#f97316', code: 'БК', sum: 'до 30 000 ₽', term: 'до 30 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'Акция 0%', cats: ['zero', 'online'], url: 'https://trk.ppdu.ru/click/HYxoREQ7?erid=2SDnjdYM3hd' },
+        { name: 'Kviku', legal: 'ООО МФК «ЭйрЛоанс»', domain: 'kviku.ru', logos: ['https://go.leadgid.ru/images/common/logo.png', 'https://kviku.ru/apple-touch-icon.png', 'https://kviku.ru/favicon.ico'], bg: '#8b5cf6', code: 'KV', sum: 'до 100 000 ₽', term: 'до 365 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'До 100 000 ₽', cats: ['zero', 'big'], url: 'https://go.leadgid.ru/1f9s' },
+        { name: 'Простой вопрос', legal: 'ООО МКК «АДЕЛАИДА»', domain: 'prostoyvopros.ru', logos: ['https://go.leadgid.ru/_nuxt/pvLogo.C3wP5lDZ.svg', 'https://prostoyvopros.ru/apple-touch-icon.png'], bg: '#2563eb', code: 'ПВ', sum: 'до 100 000 ₽', term: 'до 182 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'Акция 0%', cats: ['zero', 'online', 'big'], url: 'https://go.leadgid.ru/1f9w' },
+        { name: 'АльфаДеньги', legal: 'ООО МКК «АльфаДеньги»', domain: 'alfadengi.ru', logos: ['https://alfadengi.ru/apple-touch-icon.png', 'https://alfadengi.ru/favicon.svg', 'https://alfadengi.ru/favicon.ico'], bg: '#ef4444', code: 'АД', sum: 'до 30 000 ₽', term: 'до 30 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'Онлайн 24/7', cats: ['zero', 'online'], url: 'https://go.leadgid.ru/1etl' },
+        { name: 'БыстроДеньги', legal: 'ООО МФК «Быстроденьги»', domain: 'bistrodengi.ru', logos: ['https://bistrodengi.ru/apple-touch-icon.png', 'https://bistrodengi.ru/favicon.svg', 'https://bistrodengi.ru/favicon.ico'], bg: '#dc2626', code: 'БД', sum: 'до 100 000 ₽', term: 'до 180 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'До 100 000 ₽', cats: ['zero', 'big'], url: 'https://go.leadgid.ru/1ew7' },
+        { name: 'Лайкзайм', legal: 'ООО МКК «Лайк Займ»', domain: 'likezaim67.ru', logos: ['https://likezaim67.ru/apple-touch-icon.png', 'https://likezaim67.ru/favicon.ico'], bg: '#0ea5e9', code: 'ЛЗ', sum: 'до 30 000 ₽', term: 'до 30 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'Онлайн 24/7', cats: ['zero', 'online'], url: 'https://go.leadgid.ru/1ewa' },
+        { name: 'Макс.Кредит', legal: 'ООО МКК «Макс.Кредит»', domain: 'max.credit', logos: ['https://max.credit/apple-touch-icon.png', 'https://max.credit/favicon.svg', 'https://max.credit/favicon.ico'], bg: '#2563eb', code: 'МК', sum: 'до 30 000 ₽', term: 'до 30 дней', rate: 'до 0.8% / день', psk: 'ПСК до 292%', tag: 'Онлайн-заявка', cats: ['online'], url: 'https://go.leadgid.ru/1etm' },
+        { name: 'RUBLION', legal: 'ООО МКК «Нордика»', domain: 'rublion.ru', logos: ['https://rublion.ru/apple-touch-icon.png', 'https://rublion.ru/favicon.svg', 'https://rublion.ru/favicon.ico'], bg: '#8b5cf6', code: 'RB', sum: 'до 30 000 ₽', term: 'до 30 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'Перевод СБП', cats: ['zero'], url: 'https://go.leadgid.ru/1euz' },
+        { name: 'Капиталина', legal: 'ООО МКК «Капиталина»', domain: 'kapitalina.ru', logos: ['https://kapitalina.ru/apple-touch-icon.png', 'https://kapitalina.ru/favicon.ico'], bg: '#0d9488', code: 'КП', sum: 'до 30 000 ₽', term: 'до 30 дней', rate: 'до 0.8% / день', psk: 'ПСК до 292%', tag: 'На карту РФ', cats: ['online'], url: 'https://trk.ppdu.ru/click/8hwPchPm?erid=2SDnjdeibzc&siteId=27795' },
+        { name: 'OneClickMoney', legal: 'ООО МКК «Универсального Финансирования»', domain: 'oneclickmoney.ru', logos: ['https://oneclickmoney.ru/apple-touch-icon.png', 'https://oneclickmoney.ru/favicon.svg', 'https://oneclickmoney.ru/favicon.ico'], bg: '#0284c7', code: '1CM', sum: 'до 30 000 ₽', term: 'до 21 дня', rate: 'до 0.8% / день', psk: 'ПСК до 292%', tag: 'Онлайн-заявка', cats: ['online'], url: 'https://trk.ppdu.ru/click/W7uz7OnU?erid=0' },
+        { name: 'МигКредит', legal: 'ООО МФК «МигКредит»', domain: 'migcredit.ru', logos: ['https://migcredit.ru/apple-touch-icon.png', 'https://migcredit.ru/favicon.svg', 'https://migcredit.ru/favicon.ico'], bg: '#059669', code: 'МГ', sum: 'до 100 000 ₽', term: 'до 365 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'До 100 000 ₽', cats: ['zero', 'big'], url: 'https://go.leadgid.ru/1ewc' },
+        { name: 'Фаст мани', legal: 'ООО МКК «Фаст мани»', domain: 'fastmoney.ru', logos: ['https://fastmoney.ru/apple-touch-icon.png', 'https://fastmoney.ru/favicon.ico'], bg: '#ea580c', code: 'FM', sum: 'до 30 000 ₽', term: 'до 30 дней', rate: 'до 0.8% / день', psk: 'ПСК до 292%', tag: 'Онлайн 24/7', cats: [], url: 'https://go.leadgid.ru/1ewb' },
+        { name: 'Срочно деньги', legal: 'ООО МКК «Срочноденьги»', domain: 'srochnodengi.ru', logos: ['https://srochnodengi.ru/apple-touch-icon.png', 'https://srochnodengi.ru/favicon.svg', 'https://srochnodengi.ru/favicon.ico'], bg: '#e11d48', code: 'СД', sum: 'до 100 000 ₽', term: 'до 180 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'По паспорту РФ', cats: ['zero', 'big'], url: 'https://go.leadgid.ru/1euv' },
+        { name: 'Viva деньги', legal: 'ООО МФК «ЦФП»', domain: 'vivadengi.ru', logos: ['https://vivadengi.ru/apple-touch-icon.png', 'https://vivadengi.ru/favicon.svg', 'https://vivadengi.ru/favicon.ico'], bg: '#7c3aed', code: 'VV', sum: 'до 100 000 ₽', term: 'до 365 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'До 365 дней', cats: ['zero', 'big'], url: 'https://go.leadgid.ru/1eum' },
+        { name: 'Zaymigo', legal: 'ООО МФК «Займиго»', domain: 'zaymigo.ru', logos: ['https://zaymigo.ru/apple-touch-icon.png', 'https://zaymigo.ru/favicon.svg', 'https://zaymigo.ru/favicon.ico', 'https://favicon.yandex.net/favicon/zaymigo.ru?size=120'], bg: '#16a34a', code: 'ZM', sum: 'до 30 000 ₽', term: 'до 30 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'Акция 0%', cats: ['zero', 'online'], url: 'https://go.leadgid.ru/1ev9' },
+        { name: 'Мега деньги', legal: 'ООО МКК «Мега Деньги»', domain: 'megadengi.su', logos: ['https://megadengi.su/apple-touch-icon.png', 'https://megadengi.su/favicon.svg', 'https://megadengi.su/favicon.ico', 'https://favicon.yandex.net/favicon/megadengi.su?size=120'], bg: '#4f46e5', code: 'МД', sum: 'до 30 000 ₽', term: 'до 30 дней', rate: 'до 0.8% / день', psk: 'ПСК до 292%', tag: 'Онлайн', cats: [], url: 'https://go.leadgid.ru/1euu' },
+        { name: 'Умные наличные', legal: 'ООО МКК «Умные наличные»', domain: 'smartcash.ru', logos: ['https://smartcash.ru/apple-touch-icon.png', 'https://smartcash.ru/favicon.svg', 'https://smartcash.ru/favicon.ico'], bg: '#0891b2', code: 'УН', sum: 'до 30 000 ₽', term: 'до 30 дней', rate: 'до 0.8% / день', psk: 'ПСК до 292%', tag: 'Перевод СБП', cats: ['online'], url: 'https://go.leadgid.ru/1etn' },
+        { name: 'Деньги на дом', legal: 'ООО МКК «Деньги на дом»', domain: 'denginadom.ru', logos: ['https://denginadom.ru/apple-touch-icon.png', 'https://denginadom.ru/favicon.ico'], bg: '#d97706', code: 'ДД', sum: 'до 100 000 ₽', term: 'до 180 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'До 100 000 ₽', cats: ['zero', 'big'], url: 'https://go.leadgid.ru/1ew8' },
+        { name: 'Деньги сразу', legal: 'ООО МКК «Деньги сразу»', domain: 'dengisrazy.ru', logos: ['https://dengisrazy.ru/apple-touch-icon.png', 'https://dengisrazy.ru/favicon.svg', 'https://dengisrazy.ru/favicon.ico'], bg: '#dc2626', code: 'ДС', sum: 'до 100 000 ₽', term: 'до 180 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'До 100 000 ₽', cats: ['zero', 'big', 'online'], url: 'https://trk.ppdu.ru/click/imYOHtFE?erid=2W5zFJxLkuf' },
+        { name: 'Finlove', legal: 'ООО МКК «Финлав»', domain: 'finlove.ru', logos: ['https://agents.pampadu.ru/api/file/ViewFile?type=1&name=3d338be8-f26d-4e48-981d-0d056c16c7f4.png', 'https://finlove.ru/apple-touch-icon.png', 'https://finlove.ru/favicon.svg', 'https://finlove.ru/favicon-32x32.png', 'https://finlove.ru/favicon.ico', 'https://favicon.yandex.net/favicon/finlove.ru?size=120'], bg: '#ec4899', code: 'FL', sum: 'до 30 000 ₽', term: 'до 30 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'Акция 0%', cats: ['zero'], url: 'https://go.leadgid.ru/1euy' },
+        { name: 'Boostra', legal: 'ООО МКК «Бустра»', domain: 'boostra.ru', logos: ['https://boostra.ru/apple-touch-icon.png', 'https://boostra.ru/favicon.svg', 'https://boostra.ru/favicon.ico'], bg: '#eab308', code: 'BS', sum: 'до 30 000 ₽', term: 'до 16 дней', rate: 'до 0.8% / день', psk: 'ПСК до 292%', tag: 'Онлайн-заявка', cats: ['online'], url: 'https://go.leadgid.ru/1ev6' },
+        { name: 'Дополучкино', legal: 'ООО МКК «Дополучкино»', domain: 'dopoluchkino.ru', logos: ['https://dopoluchkino.ru/apple-touch-icon.png', 'https://dopoluchkino.ru/favicon.svg', 'https://dopoluchkino.ru/favicon.ico'], bg: '#14b8a6', code: 'ДП', sum: 'до 30 000 ₽', term: 'до 30 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'Акция 0%', cats: ['zero'], url: 'https://go.leadgid.ru/1ev3' },
+        { name: 'Финтерра', legal: 'ООО МКК «Финтерра»', domain: 'xn--80ajiuqaln.xn--p1ai', logos: ['https://xn--80ajiuqaln.xn--p1ai/apple-touch-icon.png', 'https://xn--80ajiuqaln.xn--p1ai/favicon.svg', 'https://xn--80ajiuqaln.xn--p1ai/favicon.ico', 'https://favicon.yandex.net/favicon/xn--80ajiuqaln.xn--p1ai?size=120'], bg: '#2563eb', code: 'ФТ', sum: 'до 30 000 ₽', term: 'до 30 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'Акция 0%', cats: ['zero'], url: 'https://go.leadgid.ru/1ev7' },
+        { name: 'CreditPlus', legal: 'ООО МФК «Экофинанс»', domain: 'creditplus.ru', logos: ['https://creditplus.ru/apple-touch-icon.png', 'https://creditplus.ru/favicon.svg', 'https://creditplus.ru/favicon.ico'], bg: '#059669', code: 'CP', sum: 'до 50 000 ₽', term: 'до 168 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'До 50 000 ₽', cats: ['zero', 'big'], url: 'https://go.leadgid.ru/1ew5' },
+        { name: 'Рокетмен', legal: 'ООО МКК «Рокетмен»', domain: 'rocketman.ru', logos: ['https://rocketman.ru/apple-touch-icon.png', 'https://rocketman.ru/favicon.ico'], bg: '#6366f1', code: 'RM', sum: 'до 30 000 ₽', term: 'до 30 дней', rate: 'до 0.8% / день', psk: 'ПСК до 292%', tag: 'Онлайн 24/7', cats: [], url: 'https://go.leadgid.ru/1eun' },
+        { name: 'Pay P.S.', legal: 'ООО МФК «Займ Онлайн»', domain: 'payps.ru', logos: ['https://brands-prod.cdn-tinkoff.ru/general_logo/payps.png', 'https://brobank.ru/wp-content/uploads/2018/06/zaym_payps.png', 'https://www.payps.ru/content/images/og.png', 'https://payps.ru/apple-touch-icon.png', 'https://payps.ru/favicon.svg', 'https://payps.ru/favicon-32x32.png', 'https://payps.ru/favicon.ico', 'https://favicon.yandex.net/favicon/payps.ru?size=120'], bg: '#0284c7', code: 'PS', sum: 'до 30 000 ₽', term: 'до 30 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'Акция 0%', cats: ['zero'], url: 'https://go.leadgid.ru/1ev8' },
+        { name: 'Credit7', legal: 'ООО МКК «Кредит Севен»', domain: 'credit7.ru', logos: ['https://credit7.ru/apple-touch-icon.png', 'https://credit7.ru/favicon.svg', 'https://credit7.ru/favicon.ico'], bg: '#4f46e5', code: 'C7', sum: 'до 30 000 ₽', term: 'до 30 дней', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'Акция 0%', cats: ['zero', 'online'], url: 'https://go.leadgid.ru/1ev5' },
+        { name: 'Бережный', legal: 'ООО МКК «Бриз»', domain: 'beregny.ru', logos: ['https://beregny.ru/apple-touch-icon.png', 'https://beregny.ru/favicon.ico'], bg: '#10b981', code: 'БР', sum: 'до 30 000 ₽', term: 'до 30 дней', rate: 'до 0.8% / день', psk: 'ПСК до 292%', tag: 'Онлайн', cats: [], url: 'https://go.leadgid.ru/1ew9' },
+        { name: 'Свои люди', legal: 'ООО МКК «Свои люди»', domain: 'svoi-ludi.ru', logos: ['https://svoi-ludi.ru/apple-touch-icon.png', 'https://svoi-ludi.ru/favicon.svg', 'https://svoi-ludi.ru/favicon.ico'], bg: '#f97316', code: 'СЛ', sum: 'до 30 000 ₽', term: 'до 30 дней', rate: 'до 0.8% / день', psk: 'ПСК до 292%', tag: 'Онлайн-заявка', cats: ['online'], url: 'https://go.leadgid.ru/1euo' },
+        { name: 'Green Money', legal: 'ООО МКК «СФ»', domain: 'greenmoney.ru', logos: ['https://play-lh.googleusercontent.com/W-yNokTLCzy8V_RsrOFmOK12s-wY4trdMABEGHBKcsGFzVxYeBly--X_AJ9MGyVFepNSA1kKU-rwpw7CsZprvQ', 'https://greenmoney.ru/public/tenants/sf/images/social/logo_social-1200x630.png', 'https://optim.tildacdn.com/tild3033-3564-4433-a239-663737366466/-/resize/266x/-/format/webp/greenmoney.png.webp', 'https://greenmoney.ru/apple-touch-icon.png', 'https://greenmoney.ru/favicon.ico'], bg: '#84cc16', code: 'GM', sum: 'до 50 000 ₽', term: 'до 21 дня', rate: '0%–0.8% / день', psk: 'ПСК 0%–292%', tag: 'Акция 0%', cats: ['zero', 'online'], url: 'https://go.leadgid.ru/1fa1' }
+    ];
+
+    const container = document.getElementById('offers-container');
+
+    function renderList(category = 'all') {
+        container.innerHTML = '';
+        const list = category === 'all' ? offers : offers.filter(o => o.cats.includes(category));
+
+        list.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'offer-card';
+
+            card.innerHTML = `
+                <span class="offer-tag">${item.tag}</span>
+                <div>
+                    <div class="offer-head">
+                        ${renderBrandLogo(item)}
+                        <div>
+                            <div class="offer-title">${item.name}</div>
+                            <div class="offer-sub-badge">Реестр ЦБ РФ</div>
+                        </div>
+                    </div>
+                    <div class="offer-specs">
+                        <div class="spec-row">
+                            <span class="spec-k">Сумма</span>
+                            <span class="spec-v">${item.sum}</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-k">Срок</span>
+                            <span class="spec-v">${item.term}</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-k">Ставка</span>
+                            <span class="spec-v accent">${item.rate}</span>
+                        </div>
+                        <div class="spec-row">
+                            <span class="spec-k">ПСК</span>
+                            <span class="spec-v">${item.psk}</span>
+                        </div>
+                    </div>
+                    <div class="offer-legal-entity">${item.legal}</div>
+                </div>
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="offer-cta">Перейти на сайт МФО →</a>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function filterList(cat, btn) {
+        document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+        if (btn) btn.classList.add('active');
+        renderList(cat);
+    }
+
+    renderList('all');
+
+    const scrollBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) {
+            scrollBtn.classList.add('visible');
+        } else {
+            scrollBtn.classList.remove('visible');
+        }
+    });
+</script>
+
+</body>
+</html>
